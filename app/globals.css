@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+:root { color-scheme: light; }
+body { @apply bg-stone-100 text-stone-900 text-sm; }
+button:not(:disabled), summary { cursor: pointer; }
+
+@utility btn { @apply rounded-md px-3.5 py-2 font-medium transition-colors disabled:opacity-50; }
+@utility btn-primary { @apply btn bg-stone-900 text-white hover:not-disabled:bg-stone-700; }
+@utility btn-plain { @apply btn border border-stone-300 bg-white hover:not-disabled:bg-stone-100; }
+@utility field { @apply w-full rounded-md border border-stone-300 bg-white px-3 py-2; }

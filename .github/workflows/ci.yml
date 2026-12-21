@@ -1,0 +1,47 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: support_ops
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 2s --health-timeout 5s --health-retries 15
+    env:
+      DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/support_ops
+      ADMIN_TOKEN: ci
+      ANTHROPIC_API_KEY: mock
+      ANTHROPIC_BASE_URL: http://127.0.0.1:4010 # scripts/mock-llm.ts: no real key in CI
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm db:migrate
+      - run: pnpm race
+      - run: pnpm attack
+      - name: Race and scenarios over HTTP
+        run: |
+          pnpm mock-llm &
+          pnpm start &
+          timeout 30 sh -c 'until curl -sfo /dev/null localhost:3000 && curl -sfo /dev/null 127.0.0.1:4010; do sleep 0.5; done'
+          pnpm race http://localhost:3000
+          pnpm scenarios http://localhost:3000

@@ -2,6 +2,8 @@
 
 An LLM agent reads support tickets and **proposes** refunds, cancellations or replacements. Plain code decides whether a proposal runs automatically or waits for a human. The LLM cannot move money.
 
+**Live:** https://support-ops-console-alpha.vercel.app
+
 ## Run it locally
 
 Needs Node 22+, pnpm and Postgres.
@@ -47,7 +49,7 @@ All except `pnpm test` **reset the demo data first**. The HTTP checks call the L
 | `pnpm test` | guardrail and policy rules, including edge amounts and bad config |
 | `pnpm race` | 10-way races straight against the database, no LLM needed |
 | `pnpm attack` | unsafe actions sent straight to the domain code, skipping the LLM, are refused or sent to a human |
-| `pnpm race https://your-app.vercel.app` | the same over HTTP; `ADMIN_TOKEN` must match the deployment's |
+| `pnpm race https://support-ops-console-alpha.vercel.app` | the same over HTTP; `ADMIN_TOKEN` must match the deployment's |
 | `pnpm scenarios [baseUrl]` | every sample message picks an acceptable tool and decision, and the refunds table holds exactly the expected rows |
 
 ## Two-browser test
@@ -60,7 +62,7 @@ All except `pnpm test` **reset the demo data first**. The HTTP checks call the L
 ## Test concurrency by hand
 
 ```bash
-URL=https://your-app.vercel.app
+URL=https://support-ops-console-alpha.vercel.app
 # Two refund requests for the same order at once
 for i in 1 2; do curl -s $URL/api/tickets -H 'content-type: application/json' \
   -d '{"customerId":1,"message":"Order 1044 arrived cracked, please refund it in full."}' & done; wait

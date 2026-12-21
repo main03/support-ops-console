@@ -1,0 +1,45 @@
+{
+  "name": "support-ops-console",
+  "version": "1.0.0",
+  "description": "Support console where an LLM agent proposes refunds and cancellations, and code or a human decides.",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "db:migrate": "tsx --env-file-if-exists=.env.local scripts/migrate.ts",
+    "db:seed": "tsx --env-file-if-exists=.env.local scripts/seed.ts",
+    "race": "tsx --env-file-if-exists=.env.local scripts/race.ts",
+    "test": "tsx --env-file-if-exists=.env.local --test lib/domain/domain.test.ts",
+    "scenarios": "tsx --env-file-if-exists=.env.local scripts/scenarios.ts",
+    "mock-llm": "tsx scripts/mock-llm.ts",
+    "attack": "tsx --env-file-if-exists=.env.local scripts/attack.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0",
+    "@tanstack/react-query": "^5.108.9",
+    "drizzle-orm": "^0.45.4",
+    "next": "16.5.3",
+    "pg": "^8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sonner": "^2.0.8",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5"
+  },
+  "packageManager": "pnpm@10.32.1",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  }
+}
